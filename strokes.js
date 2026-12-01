@@ -23,7 +23,7 @@ const STROKES = (() => {
   const dot = (x, y) => L(x, y, x, y + 3.5);
 
   const U = {
-    A: [L(50, T, 30, B), L(50, T, 70, B), L(37, 56, 63, 56)],
+    A: [J(L(30, B, 50, T), L(50, T, 70, B)), L(37, 56, 63, 56)],   // up from bottom-left, down to bottom-right, then the bar
     B: [L(32, T, 32, B),
         J(L(32, T, 48, T), A(48, 31.5, 17, 13.5, 90, -90), L(48, M, 32, M)),
         J(L(32, M, 50, M), A(50, 58.5, 19, 13.5, 90, -90), L(50, B, 32, B))],
