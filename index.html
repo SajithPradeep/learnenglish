@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#7b5cff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>ABC Buddies</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="bg" aria-hidden="true"><div class="sun"></div></div>
+<div id="fx" aria-hidden="true"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- HOME -->
+<main id="home" class="screen">
+  <div class="home-card">
+    <h1 id="logo" aria-label="ABC Buddies"></h1>
+    <p class="sub">Learn to write letters &amp; words!</p>
+  </div>
+  <button id="play" class="btn big">▶ Let's Play!</button>
+  <p class="hint">Turn your sound on 🔊 and say hi to Bloop!</p>
+</main>
+
+<!-- MAP -->
+<main id="map" class="screen" hidden>
+  <header class="topbar">
+    <div class="rank">
+      <div class="rank-icon" id="rankIcon">🥚</div>
+      <div class="rank-info">
+        <div class="rank-name" id="rankName">Egg Cracker</div>
+        <div class="bar"><i id="rankBar"></i></div>
+      </div>
+    </div>
+    <div class="chip" id="starsChip">⭐ 0</div>
+    <div class="chip" id="streakChip" hidden>🔥 0</div>
+    <button class="icon-btn" id="musicBtn" aria-label="Music">🎵</button>
+    <button class="icon-btn" id="voiceBtn" aria-label="Voice">🔊</button>
+  </header>
+  <nav class="tabs" id="tabs"></nav>
+  <div id="levels" class="levels"></div>
+  <footer class="map-foot">
+    <button class="btn alt" id="toGame">🎈 Pop Game</button>
+    <button class="btn alt" id="toBook">📒 Stickers</button>
+  </footer>
+</main>
+
+<!-- LEVEL -->
+<main id="level" class="screen" hidden>
+  <header class="topbar">
+    <button class="icon-btn" id="back" aria-label="Back">⬅</button>
+    <div class="title" id="levelTitle"></div>
+    <button class="icon-btn" id="musicBtn2" aria-label="Music">🎵</button>
+    <button class="icon-btn" id="voiceBtn2" aria-label="Voice">🔊</button>
+  </header>
+  <section class="word-card">
+    <div class="word-emoji" id="wordEmoji"></div>
+    <div class="word-text">
+      <div class="word-main" id="wordMain"></div>
+      <div class="word-sub" id="wordSub"></div>
+    </div>
+    <button class="icon-btn round" id="hear" aria-label="Hear it">🔊</button>
+  </section>
+  <div class="strip" id="strip" hidden></div>
+  <section class="board-wrap"><svg id="board" aria-label="Writing area"></svg></section>
+  <section class="actions">
+    <button class="btn alt" id="watch">▶ Watch</button>
+    <button class="btn alt" id="clear">↺ Retry</button>
+  </section>
+  <div id="done" class="done" hidden>
+    <div class="done-card">
+      <div class="done-stars" id="doneStars"></div>
+      <div class="sticker-pop" id="doneSticker"></div>
+      <h2 id="doneTitle">Well done!</h2>
+      <p id="doneText"></p>
+      <div class="done-actions">
+        <button class="btn" id="next">Next ▶</button>
+        <button class="btn alt" id="again">↺ Again</button>
+        <button class="btn alt" id="toMap">🗺️ Map</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- POP GAME -->
+<main id="game" class="screen" hidden>
+  <header class="topbar">
+    <button class="icon-btn" id="gameBack" aria-label="Back">⬅</button>
+    <div class="title">🎈 Letter Pop</div>
+    <div class="chip" id="gameScore">0 / 10</div>
+  </header>
+  <div class="prompt" id="prompt">Get ready…</div>
+  <div id="sky" class="sky"></div>
+  <div id="gameDone" class="done" hidden>
+    <div class="done-card">
+      <div class="done-stars" id="gameStars"></div>
+      <h2 id="gameTitle">Great popping!</h2>
+      <p id="gameText"></p>
+      <div class="done-actions"><button class="btn" id="gameAgain">🎈 Again</button><button class="btn alt" id="gameMap">🗺️ Map</button></div>
+    </div>
+  </div>
+</main>
+
+<!-- STICKER BOOK -->
+<main id="book" class="screen" hidden>
+  <header class="topbar">
+    <button class="icon-btn" id="bookBack" aria-label="Back">⬅</button>
+    <div class="title">📒 My Stickers</div>
+    <div class="chip" id="bookCount">0</div>
+  </header>
+  <div id="bookBody" class="levels"></div>
+</main>
+
+<script src="strokes.js"></script>
+<script src="data.js"></script>
+<script src="audio.js"></script>
+<script src="mascot.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8">
+<body style="margin:0;background:#fff;font-family:sans-serif">
+<div id="g" style="display:grid;grid-template-columns:repeat(9,150px);gap:4px"></div>
+<script src="../strokes.js"></script>
+<script>
+const set = (location.hash.slice(1) || 'ABCDEFGHIJKLMNOPQRSTUVWXYZ').split('');
+const cols = ['#e03131', '#1971c2', '#2f9e44', '#f08c00'];
+g.innerHTML = set.map(ch => `<svg viewBox="0 0 100 100" width="150" height="150" style="border:1px solid #ccc">
+  <line x1="0" x2="100" y1="18" y2="18" stroke="#9cf"/><line x1="0" x2="100" y1="42" y2="42" stroke="#cde" stroke-dasharray="2 2"/><line x1="0" x2="100" y1="72" y2="72" stroke="#f99"/>
+  ${STROKES[ch].map((s, i) => `<path d="M${s.map(p => p.join(' ')).join('L')}" fill="none" stroke="${cols[i % 4]}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/><circle cx="${s[0][0]}" cy="${s[0][1]}" r="4" fill="${cols[i % 4]}"/><text x="${s[0][0]}" y="${s[0][1] + 1.5}" font-size="5" fill="#fff" text-anchor="middle">${i + 1}</text>`).join('')}
+  <text x="4" y="10" font-size="9" fill="#666">${ch}</text></svg>`).join('');
+</script>
